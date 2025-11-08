@@ -1,0 +1,26 @@
+[
+  {
+    "uid": "0A 00 00 04",
+    "name": "Kushal Sachdeva",
+    "role": "Student",
+    "transport": "walk"
+  },
+  {
+    "uid": "0A 00 00 03",
+    "name": "Staff Member A",
+    "role": "Teacher",
+    "transport": "bus"
+  },
+  {
+    "uid": "0A 00 00 02",
+    "name": "Staff Member C",
+    "role": "Teacher",
+    "transport": "car"
+  },
+  {
+    "uid": "0A 00 00 01",
+    "name": "Staff Member B",
+    "role": "Principal",
+    "transport": "car"
+  }
+]
