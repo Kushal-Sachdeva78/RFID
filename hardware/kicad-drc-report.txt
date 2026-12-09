@@ -1,0 +1,129 @@
+** Drc report for RFID KICAD.kicad_pcb **
+** Created on 2026-12-09T16:16:04 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 27 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(125.8000 mm, 144.2819 mm): Footprint U1
+    @(125.3000 mm, 136.7819 mm): Footprint BT2
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(157.5500 mm, 162.5319 mm): Track [Net-(U1-VCC)] on F.Cu, length 1.7678 mm
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(70.3000 mm, 20.7819 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(70.3000 mm, 20.7819 mm): Zone [GND] on B.Cu, priority 0
+[lib_footprint_issues]: The current configuration does not include the footprint library 'RF1-1A-DC-2-R-1'
+    Local override; warning
+    @(124.5600 mm, 103.1394 mm): Footprint S1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ESP32-DEVKIT-V1'
+    Local override; warning
+    @(123.0600 mm, 79.6394 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'z_Devices'
+    Local override; warning
+    @(165.5600 mm, 58.6494 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'CEG006900'
+    Local override; warning
+    @(125.8000 mm, 144.2819 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BC3AAL'
+    Local override; warning
+    @(125.3000 mm, 136.7819 mm): Footprint BT2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'CMI-1275C-050'
+    Local override; warning
+    @(159.8000 mm, 94.7819 mm): Footprint LS1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'RD901F-40-15R1-B100K-00DL1'
+    Local override; warning
+    @(86.8000 mm, 94.7819 mm): Footprint R1
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(105.8000 mm, 174.2819 mm): Segment of U1 on F.Silkscreen
+    @(96.3500 mm, 161.5319 mm): Segment of BT2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(145.8000 mm, 114.2819 mm): Segment of U1 on F.Silkscreen
+    @(96.3500 mm, 161.5319 mm): Segment of BT2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(82.4200 mm, 62.4219 mm): Segment of DS1 on F.Silkscreen
+    @(156.6700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(158.5600 mm, 56.7819 mm): Segment of DS1 on F.Silkscreen
+    @(156.6700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(160.8610 mm, 36.4244 mm): Circle of U2 on F.Silkscreen
+    @(162.7000 mm, 62.4219 mm): Segment of DS1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(80.4700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+    @(148.5350 mm, 65.3594 mm): Segment of U3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.5350 mm, 83.1394 mm): Segment of U3 on F.Silkscreen
+    @(80.4700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(97.5850 mm, 70.7294 mm): Segment of U3 on F.Silkscreen
+    @(80.4700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(80.4700 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+    @(97.5850 mm, 93.8694 mm): Segment of U3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(82.4200 mm, 26.1419 mm): Segment of DS1 on F.Silkscreen
+    @(169.3700 mm, 33.2494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(84.2800 mm, 36.5514 mm): Circle of U2 on F.Silkscreen
+    @(85.5600 mm, 56.7819 mm): Segment of DS1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(169.3700 mm, 33.2494 mm): Segment of U2 on F.Silkscreen
+    @(85.5600 mm, 56.7819 mm): Segment of DS1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(88.3440 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+    @(82.4200 mm, 62.4219 mm): Segment of DS1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(158.5600 mm, 56.7819 mm): Segment of DS1 on F.Silkscreen
+    @(88.3440 mm, 84.0494 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(169.3700 mm, 33.2494 mm): Segment of U2 on F.Silkscreen
+    @(162.7000 mm, 62.4219 mm): Segment of DS1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(169.3700 mm, 33.2494 mm): Segment of U2 on F.Silkscreen
+    @(158.5600 mm, 31.7819 mm): Segment of DS1 on F.Silkscreen
+
+** Found 2 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(100.7200 mm, 28.7819 mm): PTH pad 5 [GND] of DS1
+    @(70.3000 mm, 20.7819 mm): Zone [GND] on B.Cu, priority 0
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(70.3000 mm, 20.7819 mm): Zone [GND] on B.Cu, priority 0
+    @(165.5600 mm, 72.6194 mm): PTH pad 2 [GND] of U2
+
+** Found 1 Footprint errors **
+[footprint_symbol_field_mismatch]: Field 'Description' differs (PCB: '', Schematic: '12 mm, 5 Vdc, 90 dB, 3.1 kHz, Through Hole, Magnetic Audio Indicator Buzzer')
+    Local override; warning
+    @(159.8000 mm, 94.7819 mm): Footprint LS1
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
