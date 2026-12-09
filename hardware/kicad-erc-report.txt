@@ -1,0 +1,61 @@
+ERC report (2026-12-09T16:14:52, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'WC1602A' doesn't match copy in library 'Display_Character'
+    ; warning
+    @(39.37 mm, 46.99 mm): Symbol DS1 [WC1602A]
+[footprint_link_issues]: The current configuration does not include the footprint library 'ESP32-DEVKIT-V1'
+    ; warning
+    @(53.34 mm, 113.03 mm): Symbol U3 [ESP32-DEVKIT-V1]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'ESP32-DEVKIT-V1'
+    ; warning
+    @(53.34 mm, 113.03 mm): Symbol U3 [ESP32-DEVKIT-V1]
+[footprint_link_issues]: The current configuration does not include the footprint library 'RD901F-40-15R1-B100K-00DL1'
+    ; warning
+    @(54.61 mm, 31.75 mm): Symbol R1 [RD901F-40-15R1-B100K-00DL1]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'RD901F-40-15R1-B100K-00DL1'
+    ; warning
+    @(54.61 mm, 31.75 mm): Symbol R1 [RD901F-40-15R1-B100K-00DL1]
+[footprint_link_issues]: The current configuration does not include the footprint library 'CEG006900'
+    ; warning
+    @(93.98 mm, 46.99 mm): Symbol U1 [CEG006900]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'CEG006900'
+    ; warning
+    @(93.98 mm, 46.99 mm): Symbol U1 [CEG006900]
+[footprint_link_issues]: The current configuration does not include the footprint library 'BC3AAL'
+    ; warning
+    @(104.14 mm, 116.84 mm): Symbol BT2 [BC3AAL]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'BC3AAL'
+    ; warning
+    @(104.14 mm, 116.84 mm): Symbol BT2 [BC3AAL]
+[footprint_link_issues]: The current configuration does not include the footprint library 'RF1-1A-DC-2-R-1'
+    ; warning
+    @(111.76 mm, 109.22 mm): Symbol S1 [RF1-1A-DC-2-R-1]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'RF1-1A-DC-2-R-1'
+    ; warning
+    @(111.76 mm, 109.22 mm): Symbol S1 [RF1-1A-DC-2-R-1]
+[footprint_link_issues]: The current configuration does not include the footprint library 'CMI-1275C-050'
+    ; warning
+    @(120.65 mm, 92.71 mm): Symbol LS1 [CMI-1275C-050]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'CMI-1275C-050'
+    ; warning
+    @(120.65 mm, 92.71 mm): Symbol LS1 [CMI-1275C-050]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(134.62 mm, 72.39 mm): Symbol U2 Pin 2 [GND, Bidirectional, Line]
+    @(39.37 mm, 67.31 mm): Symbol #FLG03 Pin 1 [Power output, Line]
+[footprint_link_issues]: The current configuration does not include the footprint library 'z_Devices'
+    ; warning
+    @(148.59 mm, 69.85 mm): Symbol U2 [TFT_320x240]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'tft_320x240'
+    ; warning
+    @(148.59 mm, 69.85 mm): Symbol U2 [TFT_320x240]
+
+ ** ERC messages: 16  Errors 0  Warnings 16
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

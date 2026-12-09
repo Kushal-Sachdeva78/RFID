@@ -6,6 +6,16 @@ commit history.
 
 ## [Unreleased]
 
+### Added
+
+- `hardware/`: schematic PDF, bill of materials, KiCad ERC and DRC reports (KiCad 10.0.4), and
+  photos of the board and the hand-drawn wiring sketch. The KiCad design files are unchanged.
+- README sections on deployment and on privacy and security, and live CI and test badges.
+
+### Removed
+
+- The hidden demo-GIF placeholder comment from the README.
+
 ## [0.1.0] - 2026-11-09
 
 First tagged release. The project is a prototype; the Status section of the README lists what is not done yet.
