@@ -3,17 +3,25 @@ Tap a school ID card to log attendance and laptop loans: ESP32 reader, FastAPI b
 ```bash
 cd rfid_system/backend && pip install -r requirements.txt && uvicorn main:app --reload   # use a venv, see rfid_system/GETTING_STARTED.md
 ```
-<!-- DEMO: record a 5-10 s GIF of a card tap appearing on the dashboard, save as docs/demo.gif, then replace this line with ![RFID demo](docs/demo.gif) -->
 
 A prototype of an RFID-based attendance, entry-exit, and laptop-borrowing system
 built around the school's existing ID cards: ESP32 firmware with an RC522 reader
 and TFT status display, a custom KiCad PCB, a FastAPI backend with a test suite,
 and a web dashboard with optional Firebase mirroring.
 
+[![CI](https://github.com/Kushal-Sachdeva78/RFID/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kushal-Sachdeva78/RFID/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/github/check-runs/Kushal-Sachdeva78/RFID/main?nameFilter=Backend%20tests%20%28pytest%29&label=tests)](https://github.com/Kushal-Sachdeva78/RFID/actions/workflows/ci.yml)
 [![Firmware](https://img.shields.io/badge/Firmware-ESP32%20%2B%20RC522-blue)](Main.ino)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI-teal)](rfid_system/backend)
-[![Tests](https://img.shields.io/badge/Tests-pytest-green)](.github/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+## Deployment
+
+This repository is the earlier prototype that Kushal pitched. The system now
+deployed at Vasant Valley School grew from it: the school's IT department helped
+refine it for deployment and integrate it with the school's systems, the
+Principal approved it, and it is used daily by 800+ students. The deployed
+version holds school data, so it stays private.
 
 ## Motivation
 
@@ -33,6 +41,7 @@ home, and who is holding which laptop.
 | Backend service | `rfid_system/backend` | A FastAPI REST API covering health, roster, attendance events (entry/exit direction and second-resolution lateness), an office manual fallback, three-strike teacher notification, and laptop borrowing. Pydantic v2, timezone-aware, a swappable storage layer, role-scoped API keys, and a pytest suite. |
 | Web dashboard | `rfid_system/frontend` | A static dashboard showing the roster, attendance events with direction, a gate exit-authorization banner, manual entry, and a laptop borrowing panel. Optional Firebase mirroring of manual scans. |
 | PCB design | `RFID KICAD/` | Full KiCad schematic and board layout integrating the ESP32 DevKit V1, RFID reader, display, buzzer, power switch, and battery holder, with exported Gerbers in `RFID KICAD/RFID_PCB/`. |
+| Hardware outputs | `hardware/` | Schematic PDF, bill of materials, KiCad ERC and DRC reports, and photos of the board and the hand-drawn wiring sketch. |
 
 ## Features
 
@@ -65,6 +74,36 @@ GPIO14 and RST on GPIO27; TFT CS on GPIO5, DC on GPIO21, RST on GPIO22; buzzer o
 GPIO15; shared SPI on GPIO18/23/19). Verify with a continuity check before
 flashing a unit.
 
+The schematic and board also include a 16x2 character LCD (DS1, WC1602A) and its
+contrast potentiometer (R1); `Main.ino` has no code for that LCD.
+
+### Board files and checks
+
+Generated from the KiCad project in `RFID KICAD/` with `kicad-cli` from KiCad
+10.0.4 on 9 Dec 2026. The design files were last saved in KiCad 9.0 and are
+unchanged.
+
+| File | What it is |
+| --- | --- |
+| [`hardware/RFID_schematic.pdf`](hardware/RFID_schematic.pdf) | Schematic, vector PDF (`kicad-cli sch export pdf`) |
+| [`hardware/RFID_BOM.csv`](hardware/RFID_BOM.csv) | Bill of materials: references, values, footprints, quantities (`kicad-cli sch export bom`) |
+| [`hardware/kicad-erc-report.txt`](hardware/kicad-erc-report.txt) | ERC (`kicad-cli sch erc --severity-all`): 0 errors, 16 warnings |
+| [`hardware/kicad-drc-report.txt`](hardware/kicad-drc-report.txt) | DRC (`kicad-cli pcb drc --severity-all --schematic-parity`): 3 errors, 27 warnings |
+
+The checks are not clean yet. ERC: 15 of the 16 warnings concern symbol and
+footprint libraries that are not in this repo or differ from KiCad's copy, and
+one is a pin-type warning on the TFT's GND pin. DRC errors: the courtyards of U1
+(RC522 module) and BT2 (battery holder) overlap, and the GND pads of DS1 and U2
+(TFT) are not connected to the GND zone. DRC warnings: 16 silkscreen overlaps,
+7 footprint libraries not in this repo, 2 isolated copper fills, 1 dangling
+track and 1 field mismatch between schematic and board.
+
+### Photos
+
+![KiCad board layout, and the bare boards back from fabrication](hardware/photos/rfid-board.jpg)
+
+![Hand-drawn wiring sketch: ESP32, RFID reader, TFT on SPI, LCD with a contrast potentiometer, 5 V battery and switch](hardware/photos/rfid-wiring-sketch.jpg)
+
 ## Getting started
 
 To run the software on a laptop with no hardware, follow
@@ -73,7 +112,8 @@ backend and its tests, the dashboard, compiling the firmware with `arduino-cli`,
 the laptop borrowing flow, and optional Firebase setup.
 
 Continuous integration (`.github/workflows/ci.yml`) runs the backend tests and a
-firmware compile for the ESP32 DevKit V1 on every push.
+firmware compile for the ESP32 DevKit V1 on every push to `main` and on every
+pull request.
 
 ## Status
 
@@ -85,6 +125,41 @@ suite; the dashboard; and the complete PCB design.
 Not yet done: Firebase Auth so the optional Firestore mirror can be enabled,
 on-device roster caching so the gate can identify all cards while offline, and
 real per-user authentication in place of the prototype role keys.
+
+## Privacy and security
+
+This describes the prototype's code in this repo, not the private deployed version.
+
+- **Sample data.** The files in `rfid_system/backend/data/` are made up:
+  placeholder names such as "Sample Student" with invented card UIDs, class
+  teachers at `example.com` addresses, and empty attendance, laptop and loan
+  files. The four cards built into `Main.ino` are synthetic too.
+- **What is stored.** JSON files in `rfid_system/backend/data/` (or
+  `RFID_DATA_DIR`): the roster (card UID, name, role, class, transport, optional
+  photo URL); every scan, unknown cards included (UID, time, reader, status,
+  entry or exit, the person's roster details, lateness, and who recorded a manual
+  entry); class teachers' names and email addresses; laptops; and loans. The
+  default notifier appends three-strike alerts (name, UID, class, late dates) to
+  `notifications.log`. The reader holds up to 32 unsent scans in RAM, and the
+  dashboard keeps the backend URL and the staff API key in the browser's
+  `localStorage`. Mirroring manual scans to Firestore is off unless a
+  `firebase.config.js` is supplied.
+- **Who can see it.** The read endpoints (`GET /api/roster`, `/api/logs`,
+  `/api/laptops`, `/api/loans`, `/api/loans/outstanding`) need no key, and CORS
+  allows any origin, so anyone who can reach the backend can read them. Device
+  scans and borrow requests are open by design. Staff actions (roster upload,
+  manual entry, laptop changes, every loan step after the request) need an
+  `X-API-Key` for an allowed role, but only when `RFID_API_KEYS` is set; by
+  default it is unset and every endpoint is open. Keys are shared per role, with
+  no per-user login, rotation or expiry.
+- **How long it is kept.** The code sets no retention period. There is no delete
+  endpoint or clean-up job, so scans, loans and alerts stay until someone deletes
+  the files.
+- **How the dashboard is protected.** It has no login: it is a static page that
+  shows whatever the open endpoints return. Nothing in the repo sets up HTTPS:
+  the backend runs on plain `uvicorn`, the firmware posts scans without a key to
+  the `http://` address in its config, and the dashboard defaults to
+  `http://localhost:8000`.
 
 ## Developed by
 
