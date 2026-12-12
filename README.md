@@ -80,7 +80,7 @@ contrast potentiometer (R1); `Main.ino` has no code for that LCD.
 ### Board files and checks
 
 Generated from the KiCad project in `RFID KICAD/` with `kicad-cli` from KiCad
-10.0.4 on 9 Dec 2026. The design files were last saved in KiCad 9.0 and are
+10.0.4. The design files were last saved in KiCad 9.0 and are
 unchanged.
 
 | File | What it is |
