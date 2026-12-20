@@ -133,7 +133,9 @@ This describes the prototype's code in this repo, not the private deployed versi
 - **Sample data.** The files in `rfid_system/backend/data/` are made up:
   placeholder names such as "Sample Student" with invented card UIDs, class
   teachers at `example.com` addresses, and empty attendance, laptop and loan
-  files. The four cards built into `Main.ino` are synthetic too.
+  files. The four cards built into `Main.ino` are synthetic too. The real
+  roster and scan records belong to students currently at the school, so they
+  can't be published.
 - **What is stored.** JSON files in `rfid_system/backend/data/` (or
   `RFID_DATA_DIR`): the roster (card UID, name, role, class, transport, optional
   photo URL); every scan, unknown cards included (UID, time, reader, status,
